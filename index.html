@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anshu 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{height:100vh;background:radial-gradient(circle,#fff0f6,#ffd6e8);overflow:hidden;font-family:'Poppins',sans-serif}
+
+/* PAGE */
+.page{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;
+  animation:pageIn .9s ease forwards;
+}
+.hidden{display:none}
+@keyframes pageIn{from{opacity:0;transform:scale(.9) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+/* TEXT */
+.title{font-family:'Pacifico',cursive;font-size:40px;color:#ff3f81}
+.name{
+  font-family:'Pacifico',cursive;font-size:48px;color:#ff2f7d;
+  text-shadow:0 0 10px #ff6fae,0 0 25px #ff6fae,0 0 50px #ff2f7d;
+  animation:neonPulse 2s infinite alternate;
+}
+@keyframes neonPulse{from{opacity:.9}to{opacity:1;text-shadow:0 0 15px #ff9fcf,0 0 35px #ff6fae,0 0 70px #ff2f7d}}
+.text{font-size:18px;margin-top:14px;color:#555;line-height:1.6}
+
+/* BUTTONS */
+.buttons{margin-top:28px;display:flex;gap:22px}
+button{padding:14px 32px;border:none;border-radius:40px;font-size:18px}
+.yes{background:#ff2f7d;color:white;box-shadow:0 0 25px #ff7ab8}
+.no{background:#f0f0f0;position:relative}
+
+/* IMAGES */
+.golu{width:220px;animation:floatTilt 3.5s ease-in-out infinite}
+@keyframes floatTilt{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(2deg)}}
+.lily{width:260px;margin:18px 0;animation:float 4s ease-in-out infinite, glow 2s infinite alternate}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes glow{from{filter:drop-shadow(0 0 10px pink)}to{filter:drop-shadow(0 0 40px hotpink)}}
+
+/* HEARTS */
+.heart{position:absolute;bottom:-10px;animation:fly 6s linear forwards}
+@keyframes fly{to{transform:translateY(-120vh);opacity:0}}
+
+/* CONFETTI */
+.confetti{position:absolute;top:-10px;animation:fall 5s ease-out forwards}
+@keyframes fall{to{transform:translateY(120vh) rotate(720deg);opacity:0}}
+
+/* CURSOR */
+.cursor{opacity:.7;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* POPUP */
+#popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);justify-content:center;align-items:center}
+#popup .box{background:white;padding:28px;border-radius:40px;text-align:center;animation:pop 1s ease}
+#popup .box h2{font-family:'Pacifico';color:#ff2f7d;font-size:30px}
+#popup .box button{margin-top:15px;background:#ff4f8b;color:white}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+  <img src="golu.gif" class="golu">
+  <div class="title">Hey 💗</div>
+  <div class="name">Anshu</div>
+  <div class="text">Can I ask you something?</div>
+  <div class="buttons">
+    <button class="yes" id="yes1">YES 💖</button>
+    <button class="no" id="no1">NO 🙈</button>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="p2">
+  <img src="lily.png" class="lily">
+  <div class="title">Just For You 🌸</div>
+  <div class="name">Anshu 💗</div>
+  <div class="text">
+    “Tum meri zindagi ka  
+    wo sukoon ho Anshu,  
+    jo lafzon mein nahi  
+    balki har saans mein mehsoos hota hai.”
+  </div>
+  <div class="buttons"><button class="yes" id="yes2">YES 💞</button></div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="p3">
+  <div class="title">I Knew It 💖</div>
+  <div class="name">Anshu</div>
+  <div class="text" id="typing"></div>
+</div>
+
+<!-- FINAL POPUP -->
+<div id="popup">
+  <div class="box">
+    <h2>Anshu 💞</h2>
+    <p class="text">Will you be my Valentine? 🌹</p>
+    <button id="finalYes">YES 💗</button>
+  </div>
+</div>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+const music=document.getElementById("music"),
+      yes1=document.getElementById("yes1"),
+      yes2=document.getElementById("yes2"),
+      no1=document.getElementById("no1"),
+      p1=document.getElementById("p1"),
+      p2=document.getElementById("p2"),
+      p3=document.getElementById("p3"),
+      popup=document.getElementById("popup"),
+      finalYes=document.getElementById("finalYes");
+
+// PAGE NAV
+yes1.onclick=()=>{
+  p1.classList.add("hidden");p2.classList.remove("hidden");
+  music.play().catch(()=>{});hearts();
+  startBeatAnimation();
+};
+yes2.onclick=()=>{
+  p2.classList.add("hidden");p3.classList.remove("hidden");typeText();confetti();
+  setTimeout(()=>{popup.style.display="flex"},3800);
+};
+no1.onmouseover=()=>{no1.style.left=Math.random()*260-130+"px";no1.style.top=Math.random()*260-130+"px"};
+
+// HEARTS
+function hearts(){setInterval(()=>{
+  const h=document.createElement("div");h.className="heart";
+  h.innerHTML=["💗","💖","❤️"][Math.floor(Math.random()*3)];
+  h.style.left=Math.random()*100+"vw";
+  h.style.fontSize=Math.random()*14+18+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6500);
+},220)}
+
+// TYPING
+function typeText(){
+  const txt="You just made my world brighter ✨\nHappy Valentine’s Day, Anshu 💖";
+  let i=0,el=document.getElementById("typing");
+  const t=setInterval(()=>{el.innerHTML=txt.slice(0,i)+"<span class='cursor'>|</span>";i++;if(i>txt.length)clearInterval(t)},45);
+}
+
+// CONFETTI
+function confetti(){
+  const arr=["💖","❤️","✨","🌸","💗","💫"];
+  for(let i=0;i<150;i++){
+    const c=document.createElement("div");c.className="confetti";
+    c.innerHTML=arr[Math.floor(Math.random()*arr.length)];
+    c.style.left=Math.random()*100+"vw";
+    c.style.fontSize=Math.random()*12+18+"px";
+    c.style.animationDelay=Math.random()*1.2+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5500);
+  }
+}
+
+// FINAL POPUP YES
+finalYes.onclick=()=>{popup.innerHTML=`<div class="box"><h2>Anshu 💗</h2><p class="text">You made me the happiest ❤️</p></div>`};
+
+/* -------------------- BEAT ANIMATION -------------------- */
+function startBeatAnimation(){
+  const audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+  const analyser=audioCtx.createAnalyser();
+  const source=audioCtx.createMediaElementSource(music);
+  source.connect(analyser);
+  analyser.connect(audioCtx.destination);
+  analyser.fftSize=64;
+  const dataArray=new Uint8Array(analyser.frequencyBinCount);
+
+  function animateBeats(){
+    analyser.getByteFrequencyData(dataArray);
+    const avg=dataArray.reduce((a,b)=>a+b,0)/dataArray.length;
+
+    // Hearts & Confetti scale with beat
+    document.querySelectorAll('.heart').forEach(h=>{
+      h.style.transform = `translateY(-${avg/4}px)`; 
+    });
+    document.querySelectorAll('.confetti').forEach(c=>{
+      c.style.transform = `translateY(${avg/8}px)`; 
+    });
+
+    requestAnimationFrame(animateBeats);
+  }
+
+  if(audioCtx.state==='suspended'){audioCtx.resume();}
+  animateBeats();
+}
+</script>
+
+</body>
+</html>
